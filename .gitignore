@@ -1,0 +1,10 @@
+*.db
+*.sqlite3
+.bundle/
+vendor/
+/tmp/
+/log/
+/storage/
+
+# Ignore master key for decrypting credentials and more.
+/config/master.key

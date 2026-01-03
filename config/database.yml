@@ -1,0 +1,31 @@
+# PostgreSQL configuration for all environments
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: url_shortener_development
+  # Uncomment and set if needed:
+  # username: postgres
+  # password: 
+  # host: localhost
+
+test:
+  <<: *default
+  database: url_shortener_test
+
+production:
+  <<: *default
+  database: url_shortener_production
+  url: <%= ENV['DATABASE_URL'] %>
+
+  queue:
+    <<: *default
+    database: storage/production_queue.sqlite3
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *default
+    database: storage/production_cable.sqlite3
+    migrations_paths: db/cable_migrate
