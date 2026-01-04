@@ -2,6 +2,8 @@
 
 A simple URL shortening service built with Ruby on Rails. Takes long URLs and converts them into short, shareable links.
 
+**Live Demo:** https://url-shortener-bs05.onrender.com
+
 ## Prerequisites
 
 - Ruby 3.0 or higher
@@ -73,6 +75,28 @@ Automatically redirects to the original URL when accessing a short code.
 **Endpoint:** `GET /:short_code`
 
 Example: Visiting `http://localhost:3000/1` will redirect to `https://codesubmit.io/library/react`
+
+## Usage Examples
+
+**Shorten a URL:**
+```bash
+curl -X POST https://url-shortener-bs05.onrender.com/encode \
+  -H "Content-Type: application/json" \
+  -d '{"url": "https://github.com/Mohammadalkhassawneh/url-shortener"}'
+```
+
+**Decode a short URL:**
+```bash
+curl -X POST https://url-shortener-bs05.onrender.com/decode \
+  -H "Content-Type: application/json" \
+  -d '{"short_url": "https://url-shortener-bs05.onrender.com/1"}'
+```
+
+**Visit in browser:**
+```
+https://url-shortener-bs05.onrender.com/1
+```
+(Automatically redirects to the original URL)
 
 ## Testing
 
